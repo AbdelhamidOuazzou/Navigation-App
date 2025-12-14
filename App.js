@@ -1,20 +1,40 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import * as React from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { NavigationContainer } from '@react-navigation/native';
+import Accueil from './screens/Accueil';
+import Details from './screens/Details';
+import Profil from './screens/Profil';
+
+  const stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+              <NavigationContainer>
+                  <stack.Navigator initialRouteName="Accueil">
+                      <stack.Screen name="Accueil" component={Accueil}
+                      options={{ 
+                              title: 'Accueil', 
+                              headerStyle: { backgroundColor: '#bf00ffff' }, 
+                              headerTintColor: '#ffffffff', 
+                                }} 
+                      />
+                      <stack.Screen name="Details" component={Details}
+                       options={{ 
+                              title: 'Details ', 
+                              headerStyle: { backgroundColor: '#ff00c8ff' }, 
+                              headerTintColor: '#fff', 
+                                }}   
+                      />
+                      <stack.Screen name="Profil" component={Profil}
+                       options={{ 
+                              title: 'Mon Profil ', 
+                              headerStyle: { backgroundColor: '#ff0000ff' }, 
+                              headerTintColor: '#fff', 
+                                }} />  
+                  </stack.Navigator>
+                  
+              </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+

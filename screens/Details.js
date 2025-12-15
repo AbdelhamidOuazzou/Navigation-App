@@ -7,7 +7,7 @@ export default function Details({navigation}){
 return(
         <View style={styles.container}>
             <Text style={styles.text}>You are now in Details</Text>
-            <Button title="press here" onPress={()=> navigation.navigate('Profil',{nom: 'Mohamed-Amine Hjirt'})}/>
+            <Button title="press here" onPress={()=> navigation.navigate('Profil',{nom: 'OUAZZOU Abdelhamid'})}/>
         </View>
 
 );
